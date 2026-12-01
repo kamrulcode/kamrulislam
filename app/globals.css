@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #ff0055;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-black text-white antialiased;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
