@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Rajdhani } from "next/font/google";
+import ScrollProgress from "@/components/layout/ScrollProgress";
 
 export const metadata: Metadata = {
-  title: "Reeni — Julian Tobias | Creative Portfolio",
+  title: "Kamrul Islam | Creative Portfolio",
   description: "A bold, modern personal portfolio for a creative professional.",
 };
 const rajdhani = Rajdhani({
@@ -17,7 +18,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={rajdhani.className}>
-      <body>{children}</body>
+      <body>
+        <ScrollProgress />
+        {children}
+      </body>
     </html>
   );
 }

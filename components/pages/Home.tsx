@@ -11,16 +11,15 @@ import SkillsSection from "../home/SkillsSection";
 import ProjectsSection from "../home/ProjectsSection";
 import ResumeSection from "../home/ResumeSection";
 import ContactSection from "../home/ContactSection";
+import Image from "next/image";
 
 const nav = [
-  "Home",
-  "About",
-  "Services",
-  "Portfolio",
-  "Resume",
-  "Pricing",
-  "Blog",
-  "Contact",
+  { label: "Home", href: "#home", section: "home" },
+  { label: "About", href: "/about", section: "about" },
+  { label: "Experience", href: "#experience", section: "experience" },
+  { label: "Projects", href: "#portfolio", section: "portfolio" },
+  { label: "Resume", href: "#resume", section: "resume" },
+  { label: "Contact", href: "#contact", section: "contact" },
 ];
 
 export default function Home() {
@@ -32,7 +31,7 @@ export default function Home() {
     const onScroll = () => {
       setScrolled(window.scrollY > 110);
       const sections = nav.flatMap((item) => {
-        const section = document.getElementById(item.toLowerCase());
+        const section = document.getElementById(item.section);
         return section ? [section] : [];
       });
       const current = sections.find(
@@ -40,7 +39,8 @@ export default function Home() {
       );
 
       if (current) {
-        setActive(current.id[0].toUpperCase() + current.id.slice(1));
+        const currentItem = nav.find((item) => item.section === current.id);
+        if (currentItem) setActive(currentItem.label);
       }
     };
 
@@ -68,27 +68,33 @@ export default function Home() {
                 href="#home"
                 onClick={closeMenu}
               >
-                <span className="inline-block rotate-[-35deg] font-sans text-[46px] leading-[0.7] text-accent max-md:text-[40px]">
-                  ↄ
+                <span className="inline-block leading-[0.7]">
+                  <Image
+                    src="/logo.png"
+                    alt="Kamrul Islam logo"
+                    width={46}
+                    height={46}
+                    priority
+                  />
                 </span>
-                <span>Reeni</span>
+                <span className="text-accent">Kamrul</span>
               </a>
               <nav className="hidden items-center gap-2 md:flex">
                 {nav.map((item) => (
                   <a
-                    key={item}
+                    key={item.label}
                     className={`rounded px-3.5 py-3 font-semibold transition-colors hover:bg-accent/10 hover:text-accent ${
-                      active === item ? "bg-accent/10 text-accent" : ""
+                      active === item.label ? "bg-accent/10 text-accent" : ""
                     }`}
-                    href={`#${item.toLowerCase()}`}
-                    onClick={() => setActive(item)}
+                    href={item.href}
+                    onClick={() => setActive(item.label)}
                   >
-                    {item}
+                    {item.label}
                   </a>
                 ))}
               </nav>
               <a
-                className="hidden items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5 sm:inline-flex"
+                className="hidden items-center gap-2 rounded-full bg-[linear-gradient(120deg,#ff0055_0%,#ff3d7f_55%,#ff7aa5_100%)] px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5 sm:inline-flex"
                 href="#contact"
               >
                 Let&apos;s talk <ArrowUpRight size={13} />
@@ -112,12 +118,12 @@ export default function Home() {
                 >
                   {nav.map((item) => (
                     <a
-                      key={item}
+                      key={item.label}
                       className="border-b border-neutral-800 py-3 font-semibold"
-                      href={`#${item.toLowerCase()}`}
+                      href={item.href}
                       onClick={closeMenu}
                     >
-                      {item}
+                      {item.label}
                     </a>
                   ))}
                 </motion.nav>
@@ -128,9 +134,8 @@ export default function Home() {
       </AnimatePresence>
       <Hero />
       <AboutSection />
-      <ExprienceSection />
-      <SkillsSection />
       <ProjectsSection />
+      <SkillsSection />
       <ResumeSection />
       <ContactSection />
       <Footer />

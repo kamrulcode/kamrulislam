@@ -1,7 +1,42 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --color-accent: #ff0055;
+}
+
+:root {
+  color-scheme: dark;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-hero: clamp(3.25rem, 7vw, 5.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --section-width: 64rem;
+  --section-gap: var(--space-12);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --control-height: 3.25rem;
+  --line-width: 1px;
 }
 
 @layer base {
@@ -15,5 +50,168 @@
 
   a {
     @apply text-inherit no-underline;
+  }
+}
+
+.scroll-progress-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 4px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.scroll-progress-trail::before,
+.scroll-progress-trail::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%);
+}
+
+.scroll-progress-trail::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 0, 85, 0.8),
+    rgba(255, 0, 85, 0.32) 65%,
+    transparent
+  );
+  filter: blur(5px);
+}
+
+.scroll-progress-trail::after {
+  background: linear-gradient(
+    90deg,
+    #ff0055,
+    rgba(255, 47, 116, 0.82) 52%,
+    rgba(255, 143, 179, 0.38) 86%,
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(255, 0, 85, 0.9);
+}
+
+/* ---------- Skills: typing caret ---------- */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Back to top: liquid wave drift ---------- */
+@keyframes btt-wave-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-64px, 0, 0);
+  }
+}
+
+/* ---------- Hero: rotating role marquee ---------- */
+@keyframes hero-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-marquee-track {
+  animation: hero-marquee 85s linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Hero: portrait cut-out typography ---------- */
+.hero-mask-subject {
+  -webkit-mask-image: url("/hero-subject-mask.svg");
+  mask-image: url("/hero-subject-mask.svg");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.hero-mask-inverse {
+  -webkit-mask-image: url("/hero-subject-inverse.svg");
+  mask-image: url("/hero-subject-inverse.svg");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.hero-word-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(246, 243, 235, 0.92);
+  paint-order: stroke;
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.28);
+}
+
+/*
+ * On narrow screens the portrait crop fills the frame edge-to-edge, so a
+ * gradient hand-off keeps the solid-to-outline contrast instead of turning
+ * the entire word into an outline.
+ */
+@media (max-width: 1023px) {
+  .hero-mask-inverse {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 30%,
+      transparent 62%
+    );
+    mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 62%);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  .hero-mask-subject {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 28%,
+      #000 62%,
+      #000 100%
+    );
+    mask-image: linear-gradient(90deg, transparent 28%, #000 62%, #000 100%);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-word-outline {
+    -webkit-text-stroke-width: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+  }
+
+  [class*="animate-[caret-blink"] {
+    animation: none;
   }
 }
