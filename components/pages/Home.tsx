@@ -68,18 +68,19 @@ export default function Home() {
                 href="#home"
                 onClick={closeMenu}
               >
-                <span className="inline-block leading-[0.7]">
+                <span className="inline-block size-8 shrink-0 leading-[0.7] sm:size-10">
                   <Image
                     src="/logo.png"
                     alt="Kamrul Islam logo"
-                    width={46}
-                    height={46}
+                    width={40}
+                    height={40}
                     priority
+                    className="size-full"
                   />
                 </span>
-                <span className="text-accent">Kamrul</span>
+                <span>Kamrul</span>
               </a>
-              <nav className="hidden items-center gap-2 md:flex">
+              <nav className="hidden items-center gap-2 lg:flex">
                 {nav.map((item) => (
                   <a
                     key={item.label}
@@ -94,24 +95,24 @@ export default function Home() {
                 ))}
               </nav>
               <a
-                className="hidden items-center gap-2 rounded-full bg-[linear-gradient(120deg,#ff0055_0%,#ff3d7f_55%,#ff7aa5_100%)] px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5 sm:inline-flex"
+                className="hidden items-center gap-2 rounded-full bg-[linear-gradient(120deg,#ff0055_0%,#ff3d7f_55%,#ff7aa5_100%)] px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5 lg:inline-flex"
                 href="#contact"
               >
                 Let&apos;s talk <ArrowUpRight size={13} />
               </a>
               <button
-                className="grid size-10 place-items-center rounded-full bg-neutral-800 md:hidden"
+                className="grid size-10 place-items-center rounded-full bg-neutral-800 lg:hidden"
                 aria-label="Toggle menu"
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen(!menuOpen)}
               >
-                {menuOpen ? <X /> : <Menu />}
+                {menuOpen ? <X size={19} /> : <Menu size={19} />}
               </button>
             </div>
             <AnimatePresence>
               {menuOpen && (
                 <motion.nav
-                  className="grid overflow-hidden bg-neutral-950 px-5 pb-4 md:hidden"
+                  className="grid overflow-hidden bg-neutral-950 px-5 pb-4 lg:hidden"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}

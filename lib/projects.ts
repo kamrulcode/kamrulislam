@@ -45,7 +45,7 @@ export const projects: Project[] = [
     slug: "slicestack",
     title: "SliceStack",
     subtitle:
-      "A full-stack pizza ordering platform that connects hungry customers with local kitchens.",
+      "A full-stack pizza marketplace that connects customers with multiple vendors, enabling users to explore menus, discover pizza options, and manage food orders through a modern web experience.",
     category: "Food ordering platform",
     type: "Next.js · TypeScript · Tailwind CSS",
     tag: "Full-stack",

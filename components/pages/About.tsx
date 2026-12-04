@@ -70,13 +70,14 @@ export default function About() {
             <Image
               src="/logo.png"
               alt="Kamrul Islam"
-              width={42}
-              height={42}
+              width={40}
+              height={40}
               priority
+              className="size-8 shrink-0 sm:size-10"
             />
             <span className="text-accent">Kamrul</span>
           </Link>
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {navigation.map((item) => (
               <Link
                 className={`rounded-full px-4 py-2 text-sm transition-colors hover:text-accent ${
@@ -93,7 +94,7 @@ export default function About() {
             ))}
           </nav>
           <Link
-            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 lg:inline-flex"
             href="/#contact"
           >
             Let&apos;s talk <ArrowUpRight size={14} />
@@ -101,7 +102,7 @@ export default function About() {
           <button
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
-            className="grid size-10 place-items-center rounded-full border border-neutral-700 md:hidden"
+            className="grid size-10 place-items-center rounded-full border border-neutral-700 lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
@@ -110,7 +111,7 @@ export default function About() {
         <AnimatePresence initial={false}>
           {menuOpen && (
             <motion.nav
-              className="grid overflow-hidden border-t border-neutral-800 bg-neutral-950 px-[18px] pb-4 md:hidden"
+              className="grid overflow-hidden border-t border-neutral-800 bg-neutral-950 px-[18px] pb-4 lg:hidden"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}

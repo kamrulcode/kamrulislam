@@ -25,7 +25,7 @@ const journey = [
     title: "Freelancer.com design contest winner",
     organization: "Website design · Candle product brief",
     description:
-      "Won a website design contest and delivered the handover — a valuable lesson in interpreting a brief and delivering work for a client.",
+      "Won a website design contest and delivered the handover, a valuable lesson in interpreting a brief and delivering work for a client.",
   },
 ];
 

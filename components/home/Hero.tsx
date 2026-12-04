@@ -96,9 +96,12 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
             className="mt-6 max-w-xl text-sm leading-7 text-white/65 [text-shadow:0_1px_18px_rgba(0,0,0,0.35)] md:text-base md:leading-8"
           >
-            A full-stack developer crafting modern, responsive web applications.
-            I turn creative ideas into smooth digital experiences with clean
-            code, thoughtful design, and a sharp eye for detail.
+            Junior Developer with hands-on experience building responsive web
+            applications using 5+ frontend technologies and the MERN stack,
+            including React, Next.js, TypeScript, Node.js, and MongoDB. Seeking
+            an opportunity to contribute to real-world projects, build scalable
+            web solutions, and grow as a developer through practical experience
+            and collaboration.
           </motion.p>
 
           <motion.div

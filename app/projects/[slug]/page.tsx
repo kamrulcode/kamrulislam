@@ -40,10 +40,10 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(siteUrl),
-    title: `${project.title} — Project Case Study | Kamrul Islam`,
+    title: `${project.title} | Project by Kamrul Islam`,
     description: project.subtitle,
     openGraph: {
-      title: `${project.title} — Project Case Study`,
+      title: `${project.title} | Project by Kamrul Isla`,
       description: project.subtitle,
       images: [
         {
@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               height={40}
               priority
             />
-            <span className="text-accent">Kamrul</span>
+            <span>Kamrul</span>
           </Link>
           <Link
             href="/#portfolio"
@@ -187,7 +187,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             delay={0.08}
             className="mt-6 rounded-xl border border-accent/20 bg-accent/[0.045] p-4 text-sm leading-6 text-neutral-400"
           >
-            <strong className="text-neutral-200">Placeholder case study.</strong>{" "}
+            <strong className="text-neutral-200">
+              Placeholder case study.
+            </strong>{" "}
             This project is intentionally marked as coming soon. Real
             screenshots, stack details, and links will be added when the work is
             ready.

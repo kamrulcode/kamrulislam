@@ -32,7 +32,7 @@ export default function Footer() {
                 height={46}
               />
             </span>
-            <span className="text-accent">Kamrul</span>
+            <span>Kamrul</span>
           </a>
           <h3 className="my-4 text-2xl font-semibold leading-none">
             Get Ready To Create
