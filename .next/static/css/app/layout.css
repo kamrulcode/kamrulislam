@@ -1695,9 +1695,17 @@
     --tw-shadow: 0 18px 45px -18px var(--tw-shadow-color, rgba(255,0,85,0.9));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .\!ring {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor) !important;
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow) !important;
+  }
   .ring {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
   .blur-3xl {
     --tw-blur: blur(var(--blur-3xl));
@@ -2116,6 +2124,9 @@
     .max-sm\:flex-col {
       flex-direction: column;
     }
+    .max-sm\:bg-\[length\:auto_90\%\] {
+      background-size: auto 90%;
+    }
   }
   @media (width >= 40rem) {
     .sm\:right-6 {
@@ -2265,12 +2276,6 @@
     }
     .md\:mt-10 {
       margin-top: calc(var(--spacing) * 10);
-    }
-    .md\:flex {
-      display: flex;
-    }
-    .md\:hidden {
-      display: none;
     }
     .md\:size-4 {
       width: calc(var(--spacing) * 4);
@@ -2660,6 +2665,240 @@
   }
   [class*="animate-[caret-blink"] {
     animation: none;
+  }
+}
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout style paint;
+}
+html.has-custom-cursor .cursor-layer {
+  display: block;
+}
+.cursor-dot,
+.cursor-ring,
+.cursor-trail,
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+}
+.cursor-dot::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  background: #ff0055;
+  box-shadow: 0 0 8px rgba(255, 0, 85, 0.85),
+    0 0 22px rgba(255, 0, 85, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+}
+.cursor-ring::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border: 1px solid rgba(247, 243, 235, 0.42);
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 0, 85, 0.1) 0%,
+    rgba(255, 0, 85, 0.03) 40%,
+    transparent 70%
+  );
+  box-shadow: 0 0 16px rgba(255, 0, 85, 0.18),
+    inset 0 0 10px rgba(255, 0, 85, 0.06);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.cursor-trail--soft {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 1px solid rgba(255, 0, 85, 0.32);
+  filter: blur(0.4px);
+}
+.cursor-trail--dot {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 47, 116, 0.9),
+    rgba(255, 0, 85, 0) 70%
+  );
+  filter: blur(1.5px);
+}
+.cursor-glow {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 0, 85, 0.16) 0%,
+    rgba(255, 0, 85, 0.06) 38%,
+    transparent 70%
+  );
+  filter: blur(8px);
+}
+.cursor-layer.is-visible .cursor-dot {
+  opacity: 1;
+}
+.cursor-layer.is-visible .cursor-ring {
+  opacity: 1;
+}
+.cursor-layer.is-visible .cursor-trail--soft {
+  opacity: 0.24;
+}
+.cursor-layer.is-visible .cursor-trail--dot {
+  opacity: 0.55;
+}
+.cursor-layer.is-visible .cursor-glow {
+  opacity: 0.8;
+}
+.cursor-layer.is-interactive .cursor-ring::before {
+  transform: scale(1.72);
+  border-color: rgba(255, 0, 85, 0.6);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 0, 85, 0.14) 0%,
+    transparent 70%
+  );
+  box-shadow: 0 0 26px rgba(255, 0, 85, 0.35),
+    inset 0 0 14px rgba(255, 0, 85, 0.1);
+}
+.cursor-layer.is-interactive .cursor-dot::before {
+  transform: scale(0.55);
+}
+.cursor-layer.is-media .cursor-ring::before {
+  transform: scale(2.15);
+  border-color: rgba(247, 243, 235, 0.55);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 0, 85, 0.16) 0%,
+    transparent 68%
+  );
+  box-shadow: 0 0 34px rgba(255, 0, 85, 0.4),
+    inset 0 0 18px rgba(255, 0, 85, 0.12);
+}
+.cursor-layer.is-media .cursor-dot::before {
+  transform: scale(0.35);
+  opacity: 0.85;
+}
+.cursor-layer.is-pressed .cursor-ring::before {
+  transform: scale(1.35);
+}
+.cursor-layer.is-pressed.is-interactive .cursor-ring::before {
+  transform: scale(1.5);
+}
+.cursor-layer.is-pressed.is-media .cursor-ring::before {
+  transform: scale(1.9);
+}
+.cursor-layer.is-text .cursor-dot,
+.cursor-layer.is-text .cursor-ring,
+.cursor-layer.is-text .cursor-trail,
+.cursor-layer.is-text .cursor-glow {
+  opacity: 0 !important;
+}
+.cursor-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(
+    circle,
+    rgba(255, 0, 85, 0.1),
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: cursor-ripple-core 1.25s ease-out forwards;
+}
+.cursor-ripple::before,
+.cursor-ripple::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border: 1px solid rgba(255, 0, 85, 0.42);
+  border-radius: inherit;
+  box-shadow: 0 0 22px rgba(255, 0, 85, 0.22),
+    inset 0 0 18px rgba(255, 0, 85, 0.08);
+  opacity: 0;
+  animation: cursor-ripple-wave 1.15s cubic-bezier(0.18, 0.68, 0.28, 1)
+    forwards;
+}
+.cursor-ripple::after {
+  border-color: rgba(247, 243, 235, 0.22);
+  box-shadow: 0 0 30px rgba(255, 0, 85, 0.12);
+  animation-delay: 0.16s;
+  animation-duration: 1.35s;
+}
+@keyframes cursor-ripple-wave {
+  0% {
+    transform: scale(0.22);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+@keyframes cursor-ripple-core {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor :is(input, textarea, [contenteditable="true"]),
+  html.has-custom-cursor [contenteditable=""] {
+    cursor: text !important;
+  }
+  html.has-custom-cursor select {
+    cursor: auto !important;
+  }
+}
+@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  .cursor-layer {
+    display: none !important;
   }
 }
 @property --tw-translate-x {

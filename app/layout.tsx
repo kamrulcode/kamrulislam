@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Rajdhani } from "next/font/google";
 import ScrollProgress from "@/components/layout/ScrollProgress";
+import CustomCursor from "@/components/layout/CustomCursor";
 
 export const metadata: Metadata = {
   title: "Kamrul Islam | Full Stack Developer | Next.js & React",
@@ -20,6 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={rajdhani.className}>
       <body>
+        <CustomCursor />
         <ScrollProgress />
         {children}
       </body>

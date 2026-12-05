@@ -57,7 +57,7 @@ export default function Hero() {
     >
       {/* Unchanged hero artwork */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat max-sm:bg-[length:auto_90%]"
         style={{
           backgroundImage: "url('/hero.png')",
         }}
@@ -96,12 +96,10 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
             className="mt-6 max-w-xl text-sm leading-7 text-white/65 [text-shadow:0_1px_18px_rgba(0,0,0,0.35)] md:text-base md:leading-8"
           >
-            Junior Developer with hands-on experience building responsive web
-            applications using 5+ frontend technologies and the MERN stack,
-            including React, Next.js, TypeScript, Node.js, and MongoDB. Seeking
-            an opportunity to contribute to real-world projects, build scalable
-            web solutions, and grow as a developer through practical experience
-            and collaboration.
+            I build sleek, scalable, and high-performance web experiences that
+            turn ideas into reality. Specializing in React, Next.js, TypeScript,
+            Node.js, and MongoDB, I'm passionate about crafting digital products
+            that combine exceptional design with powerful functionality.
           </motion.p>
 
           <motion.div
